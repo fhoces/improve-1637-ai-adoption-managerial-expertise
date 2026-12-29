@@ -1,0 +1,26 @@
+choice	option chosen	place in the paper
+seed_phrases	the four phrases, case-insensitive, in a skill name or the job title	section 2.1, page 9
+seed_abbrevs	AI, ML, NLP as whole upper-case words; CV left out	section 2.1, page 9 ('or their abbreviations', none listed)
+relatedness_universe	all US postings without internships, before the Compustat match	section 2.1, page 9
+min_skill_postings	20 postings over 2010 to 2022	section 2.1, page 9
+ai_threshold	mean relatedness strictly above 0.10	section 2.1, page 9 and footnote 2
+no_eligible_skill	a posting with no skill left after the cut-off is not AI	not stated
+manager_soc_prefix	SOC code starts with 11; a blank SOC stays in totals, not a manager	page 11 and Table 3 note
+software_rule	at least one skill flagged software and specialized	page 15 ('specialised software skills')
+posting drops	internships and postings without employer name	section 2.2, page 12
+firm link	supplied employer-to-gvkey file; Compustat on gvkey and fyear = posting year	section 2.2, page 12 (the authors' link is not published)
+excluded_naics2	51 and 54, from the Compustat NAICS code	section 2.2, page 12
+order of drops	years 2011-2022; missing control or instrument; fewer than 30 managerial postings in total; firms seen once; fixed-effect singletons (column 1 here runs on the column 2 sample; in Table 3 of the paper column 1 has 15,977 company-years and column 2 has 13,331, so the authors keep firms without an instrument in column 1)	pages 12 to 13 and Table 3
+min_manager_rule	total over the firm's remaining firm-years	page 12
+zero managers	firm-years with no managerial posting leave the regression (log of zero)	not stated
+controls	software share, ln sales, ln employment, cash/assets, R&D/sales, missing R&D dummy, ln total postings	page 15 and footnote 4
+inflation	not applied: absorbed by the year effects	footnote 3
+winsor	1 and 99 percent, pooled over the regression sample: AI, software and managers shares, cash/assets, R&D/sales	footnote 3 and Table 3 note
+ai_share_scale	100	page 14
+cbp_empflag_midpoints	midpoint of the size class for suppressed cells; class M at its lower bound	not stated
+industry AI share	all postings of employers in the 3-digit NAICS industry and year; no leave-one-out	section 3.3, page 16
+blank employer in industry shares	postings without employer name but with an industry code stay in the industry AI shares and in the relatedness universe; they leave only at the firm match (switch industry_share_blank_employer)	section 3.3, page 16 (economy-wide) against section 2.2, page 12
+firm exposure weights	shares of the firm's 2010 postings by commuting zone; postings without county left out	section 3.3, page 16
+commuting zones	1990 zones of the Dorn county crosswalk	not stated
+estimator	2SLS, firm and year effects, clusters by firm, small-sample factor as reghdfe; first-stage F as Kleibergen-Paap	Table 3 note and section 3.3
+headline	percent = 100 x (exp(beta) - 1)	section 4.1, page 18

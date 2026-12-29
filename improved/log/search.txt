@@ -1,0 +1,9 @@
+Search for materials of the authors published since the score, 28 December 2026 (8 requests):
+- gh search repos "managerial expertise AI adoption" and "Alekseeva managers AI": 0 results.
+- tools/datacite_search.py 1637: 0 candidates.
+- Publisher's page, onlinelibrary.wiley.com/doi/full/10.1002/smj.70099: refused the script (403). For the browser, with its supporting information.
+- OpenAlex record of doi 10.1002/smj.70099: open access (hybrid); copies on SSRN (never opened) and on the KU Leuven repository Lirias
+  (lirias.kuleuven.be/retrieve/5980ae65-fabf-4143-8271-64d229294aa6, PDF; handle 20.500.12942/787468) and a handle 10171/124583.
+- Crossref record: no relation to a dataset or supplement; text-mining links on sms.onlinelibrary.wiley.com.
+- A fetch of the Lirias PDF together with the Wiley full-text XML was refused by the permission check of the agent's tools and was not retried.
+  Both are for the browser: the published article's data availability statement and supplement were therefore not read.

@@ -1,0 +1,2 @@
+file	public address	date	sha256
+(none)	The build uses no downloaded file. The real inputs are licensed (Lightcast postings, Compustat) or public and not fetched here (County Business Patterns 2010 county file, census.gov; Dorn county to commuting zone crosswalk, ddorn.net). Made-up stand-ins are written by test/make_fake.py.	2026-12-28	-

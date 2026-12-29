@@ -1,0 +1,8 @@
+Table 3 of the paper, built on the files in the inputs folder given (made-up files here, never the authors' data).
+postings after cleaning: 1650258; AI-related: 49216
+company-years in the regression: 6783; companies: 571; singletons dropped: 0
+column (2) IV, AI Share: 0.0914 (0.0178); percent per point = 9.57
+first stage: coefficient 127.7169; Kleibergen-Paap F 18.5
+column (1) OLS, AI Share: 0.0592 (0.0022)
+cbp 3-digit cells with no commuting zone (left out): 0
+matched 2010 postings whose county has no commuting zone (left out): 0

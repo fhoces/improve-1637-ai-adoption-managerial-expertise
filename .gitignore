@@ -1,0 +1,11 @@
+__pycache__/
+*.pdf
+*.zip
+inputs/*
+!inputs/SOURCES.tsv
+improved/inputs/*
+!improved/inputs/SOURCES.tsv
+fake/
+madeup/
+*.csv
+!improved/out/*.csv

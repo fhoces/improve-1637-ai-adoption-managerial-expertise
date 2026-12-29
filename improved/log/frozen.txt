@@ -1,0 +1,105 @@
+FROZEN NOTE, study 1637, "AI Adoption and the Demand for Managerial Expertise" (L. Alekseeva, J. Azar, M. Gine, S. Samila;
+KU Leuven MSI Discussion Paper 2412, September 2024; published as "Artificial intelligence adoption and the demand for managerial
+expertise", Strategic Management Journal 2026, doi 10.1002/smj.70099). Written Mon Dec 28 21:37:00 PST 2026 before any code was
+written or run.
+
+WHAT THIS BUILD IS
+Route 3: code of ours, written from the paper, from the job postings and firm records the authors describe to the main number.
+The key data are sold under licence (Lightcast job postings; Compustat through a subscription), so the code runs only on made-up
+files here. Made-up data never give a number of the paper and nothing below is compared with it. Level sought: 4, mark "our code,
+never run on the authors' data".
+
+GATE (precedents 439, 293 against 1892, 3485)
+- The rule that flags an AI posting is printed in full (section 2.1, page 9): seed postings whose skills or job title contain
+  "Machine Learning", "Natural Language Processing", "Computer Vision" or "Artificial Intelligence" or their abbreviations; the
+  AI-relatedness of a skill is the share of its postings that are seed postings; skills in fewer than 20 postings are left out;
+  a posting is AI-related when the mean relatedness of its skills is above 10 percent (footnote 2: from Babina et al. 2024).
+- Managers are the postings with 2-digit SOC code 11 (page 11; Table 3 note): a public classification.
+- The instrument is printed in full (section 3.3, equation 3, pages 16 to 18): County Business Patterns 2010, 3-digit NAICS,
+  commuting zones, industry AI shares, firm weights from 2010 vacancy shares across establishments.
+- Missing are only inputs of stated steps: the postings, the Compustat records and the authors' name link between the two.
+  The gate passes: build at 4.
+
+MAIN NUMBER AND ITS PLACE
+Table 3, column (2) (IV, dependent variable ln of managerial vacancies), row "AI Share": 0.072, standard error (0.021).
+Text, section 4.1, page 18: one percentage point more AI Share raises managerial vacancies by 7.5 percent [the paper's sentence is
+paraphrased in this public copy] (100 x (exp(0.072) - 1) = 7.47). Sample: 2,322 companies, 16,021 company-years, 2011 to 2022 (page 13).
+Side numbers of the same table, for whoever runs the code on the real data: column (1) OLS 0.024 (0.004); column (4) IV on Managers
+Share 0.014 (0.004); column (3) OLS 0.004 (0.001).
+Match rule (for a future run on the real data, not used here): within 4 percent in levels and the same direction; AND, since the
+number has two digits, it must round to the printed 0.072. Both conditions hold together. Standard error reported beside it.
+
+INPUTS (a real run)
+1 Lightcast (Burning Glass) US job postings 2010 to 2022, posting level: id, year, employer name, SOC code, job title, county FIPS,
+  internship flag, employer NAICS; and the skills of each posting with the taxonomy flags "software" and "specialized". Licensed.
+2 Link of Lightcast employer names to Compustat gvkey. The authors' own link (name match with manual checks, then the Bing search
+  algorithm of Autor et al. 2020) is not published: supplied as a file.
+3 Compustat North America annual: gvkey, fyear, sale, emp, che, at, xrd, naics. Licensed (WRDS).
+4 County Business Patterns 2010, county file (U.S. Census Bureau, public, cbp10co): fipstate, fipscty, naics, empflag, emp.
+5 County to commuting zone crosswalk (D. Dorn, cw_cty_czone, 1990 commuting zones; public).
+Made-up files of the same column names stand in for 1 to 5 here.
+
+CHOICES THE PAPER LEAVES OPEN (switch name = option chosen; why). All in code/settings.json.
+ 1 seed_phrases = the four phrases, case-insensitive substring of a skill name or of the job title (page 9).
+ 2 seed_abbrevs = AI, ML, NLP as whole upper-case words. "CV" is left out: in job titles and skill names it mostly means a
+   curriculum vitae or cardiovascular. Paper: "or their abbreviations", none listed.
+ 3 relatedness_universe = all postings (all US postings without internships, before the Compustat match): "for each skill present
+   in the vacancies data" (page 9). Option: matched postings only.
+ 4 min_skill_postings = 20, counted as postings over 2010 to 2022 in the same universe ("fewer than 20 vacancies in the data").
+ 5 ai_threshold = 0.10, strictly above ("is above 10%").
+ 6 no_eligible_skill = not AI (a posting with no skill left after rule 4 has no relatedness).
+ 7 manager = SOC code starts with "11" (2-digit SOC 11). A posting with no SOC code stays in the totals and is not a manager.
+ 8 software_rule = posting requires at least one skill flagged both software and specialized ("specialised software skills",
+   page 15). Option: software flag alone.
+ 9 drop postings without employer name and internships (page 12).
+10 firm link = the supplied employer-to-gvkey file; Compustat merged on gvkey and fyear = posting year.
+11 exclude firms with 2-digit NAICS 51 or 54 from the regressions (page 12), from the Compustat naics.
+12 order of sample drops: (a) years 2011 to 2022 only; (b) firm-years with a missing control or a missing instrument (a firm with
+   no 2010 postings has no instrument); (c) firms with fewer than 30 managerial vacancies, counted as the total over their
+   remaining firm-years (option: each year); (d) firms that appear only once; then singletons of the fixed effects dropped again
+   and again (reghdfe default).
+13 controls = software share, ln(sale), ln(emp), che/at, xrd/sale, a dummy for missing xrd (xrd set to 0, footnote 4),
+   ln(total vacancies). Inflation adjustment (footnote 3) is not applied: one deflator per year is absorbed by the year effects
+   and cannot change any coefficient.
+14 winsorize at 1 and 99 percent, pooled over the regression sample after the drops of rule 12: AI share, software share,
+   managers share, che/at, xrd/sale ("all ratios"). Log variables are not winsorized.
+15 AI share multiplied by 100 (page 14).
+16 CBP cells with suppressed employment take the midpoint of the empflag size class. 3-digit NAICS cells of the county file;
+   w(m,s,2010) = employment of industry s in zone m over all employment of zone m in 3-digit cells.
+17 industry AI share (s,t) = AI-related postings over all postings of employers with 3-digit NAICS s in year t, over all postings
+   (economy-wide, page 16). No leave-one-out (not stated).
+18 firm exposure B(i,t) = sum over zones m of v(i,m,2010) x B(m,t), v = share of the firm's 2010 postings located in zone m;
+   postings without a county left out of v (page 16).
+19 estimator = two-stage least squares, firm and year fixed effects, errors clustered by firm (gvkey); small-sample factor
+   G/(G-1) x (N-1)/(N-K) as reghdfe/ivreghdfe; first-stage F = Kleibergen-Paap (one instrument: the squared clustered t of the
+   instrument). The factor does not move the point estimate.
+20 headline in percent = 100 x (exp(beta) - 1).
+
+TESTS THAT MUST FAIL WHEN AN ERROR IS PLANTED (test/planted.py applies each to a copy of the code)
+ P1 manager filter on the first digit only (SOC 1x, so SOC 13 joins the managers): wrong filter.
+ P2 the exclusion of NAICS 51 and 54 skipped: wrong filter.
+ P3 firm exposure with equal weights across the firm's zones instead of 2010 posting shares: wrong weight.
+ P4 Compustat merged with fyear = posting year - 1: wrong merge key.
+ P5 the 20-posting cut-off on skills ignored: wrong filter in the AI step.
+ P6 AI share divided by managerial postings instead of all postings: wrong aggregation.
+
+CHECKS ON MADE-UP DATA
+ C1 a tiny hand example of the AI step (relatedness, cut-off, threshold), computed by hand in the test.
+ C2 a tiny hand example of the exposure (CBP shares, zones, 2010 weights), computed by hand in the test.
+ C3 the firm-year panel built from the made-up postings equals the generator's own firm-year truth (AI postings, managers,
+    totals, sample) exactly.
+ C4 the IV estimate on the made-up panel lies within 0.01 of the generator's true effect (0.07), and the OLS estimate is biased
+    away from it (the made-up shock is built to bias OLS).
+What I had seen of the result before this note: only the paper's printed numbers above.
+
+ADDED Mon Dec 28 21:43:20 PST 2026 (after a first run on the made-up postings; nothing of the paper seen)
+- C4 is split in two. The first run on the made-up postings gave IV 0.0914 (0.0178), first-stage F 18.5, OLS 0.0592: one draw
+  of 571 made-up firms is too small for a band of 0.01. C4a: the estimator alone, on a made-up firm-year panel of 5,000 firms
+  drawn in the test with a strong instrument: IV within 0.01 of 0.07, OLS more than 0.01 away. C4b: on the made-up postings,
+  IV within two standard errors of 0.07 (a weak check, reported as such). C3 (exact rebuild of the firm-year panel) is the
+  check of every data step; C4b is not used to catch planted errors.
+- Added choice 21: firm-years with no managerial posting leave the regression (the dependent variable is the log of their
+  number; the paper does not say how a zero is treated).
+- The made-up files keep the real column names but are smaller: 700 firms, about 1.7 million postings (paper: 2,322 firms in
+  the regressions, 80 million matched postings), and AI shares of 2 to 10 percent (paper: mean 0.5 percent), so that a
+  first stage exists at this size.

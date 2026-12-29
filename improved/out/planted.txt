@@ -1,0 +1,6 @@
+P1 manager filter on the first digit (SOC 13 joins): caught by C3 firm-year panel equals the generator's truth
+P2 NAICS 51 and 54 kept: caught by C3 firm-year panel equals the generator's truth, C4b made-up postings
+P3 equal weights across zones: caught by C2 exposure, hand example, C3 firm-year panel equals the generator's truth
+P4 Compustat merged one year off: caught by C3 firm-year panel equals the generator's truth
+P5 20-posting cut-off ignored: caught by C1 AI step, hand example, C3 firm-year panel equals the generator's truth
+P6 AI share over managerial postings: caught by C3 firm-year panel equals the generator's truth
