@@ -5,8 +5,8 @@
 | Study | Artificial intelligence adoption and the demand for managerial expertise |
 | Authors | Liudmila Alekseeva, José Azar, Mireia Giné and Sampsa Samila, 2024 (working paper); Strategic Management Journal, 2026 |
 | Version used | Working paper "AI Adoption and the Demand for Managerial Expertise", KU Leuven MSI Discussion Paper 2412, September 2024 |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code written from the paper, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code written from the paper, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus, under the census project's improvement protocol |
 | Cost | 5.65 dollars at API list prices: 2.57 for the searches, the code and its checks and 3.08 for the second check and this repository |
